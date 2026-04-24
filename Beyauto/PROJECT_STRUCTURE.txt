@@ -1,0 +1,256 @@
+"""
+Beyauto - Android Ilova Loyihasi
+Muallif: @Acadbei
+
+FAYL TUZILISHI VA TAVSIFI:
+
+Beyauto/
+│
+├── app/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/acadbei/beyauto/
+│   │   │   │   ├── BeyautoApp.kt                    [Application Entry Point]
+│   │   │   │   │
+│   │   │   │   ├── ui/                              [PRESENTATION LAYER]
+│   │   │   │   │   ├── MainActivity.kt              [Main Screen Activity]
+│   │   │   │   │   ├── SplashActivity.kt            [Splash Screen]
+│   │   │   │   │   └── viewmodel/
+│   │   │   │   │       └── MainViewModel.kt         [Business Logic]
+│   │   │   │   │
+│   │   │   │   ├── data/                            [DATA LAYER]
+│   │   │   │   │   ├── BluetoothManager.kt          [Bluetooth Control]
+│   │   │   │   │   ├── MediaManager.kt              [Media Playback]
+│   │   │   │   │   ├── AppModule.kt                 [Hilt DI]
+│   │   │   │   │   └── DataModule.kt                [All Providers]
+│   │   │   │   │
+│   │   │   │   ├── domain/                          [DOMAIN LAYER]
+│   │   │   │   │   ├── TextToSpeechManager.kt       [TTS - Uzbek Voice]
+│   │   │   │   │   └── Models.kt                    [Data Classes]
+│   │   │   │   │
+│   │   │   │   ├── services/                        [BACKGROUND SERVICES]
+│   │   │   │   │   ├── BluetoothService.kt          [Bluetooth Service]
+│   │   │   │   │   ├── MediaService.kt              [Media Service]
+│   │   │   │   │   └── CallHandlerService.kt        [Call Service]
+│   │   │   │   │
+│   │   │   │   ├── receivers/                       [BROADCAST RECEIVERS]
+│   │   │   │   │   ├── BluetoothReceiver.kt         [Bluetooth Events]
+│   │   │   │   │   └── CallReceiver.kt              [Call Events]
+│   │   │   │   │
+│   │   │   │   ├── utils/                           [UTILITIES]
+│   │   │   │   │   ├── Logger.kt                    [Logging]
+│   │   │   │   │   ├── PreferencesManager.kt        [SharedPreferences]
+│   │   │   │   │   └── ViewBindingUtils.kt          [View Binding]
+│   │   │   │   │
+│   │   │   │   └── databinding/                     [AUTO-GENERATED]
+│   │   │   │       └── ActivityMainBinding.kt       [View Binding]
+│   │   │   │
+│   │   │   ├── res/
+│   │   │   │   ├── layout/                          [XML LAYOUTS]
+│   │   │   │   │   ├── activity_main.xml            [Main Screen UI]
+│   │   │   │   │   └── activity_splash.xml          [Splash Screen UI]
+│   │   │   │   │
+│   │   │   │   ├── values/                          [RESOURCES]
+│   │   │   │   │   ├── strings.xml                  [Uzbek Strings]
+│   │   │   │   │   ├── colors.xml                   [Color Palette]
+│   │   │   │   │   └── themes.xml                   [Material Themes]
+│   │   │   │   │
+│   │   │   │   ├── drawable/                        [DRAWABLES]
+│   │   │   │   │   └── ic_beyauto.xml               [App Icon]
+│   │   │   │   │
+│   │   │   │   └── xml/                             [CONFIG FILES]
+│   │   │   │       ├── network_config.xml           [Network Security]
+│   │   │   │       ├── data_extraction_rules.xml    [Data Extraction]
+│   │   │   │       └── backup_rules.xml             [Backup Rules]
+│   │   │   │
+│   │   │   └── AndroidManifest.xml                  [App Manifest]
+│   │   │
+│   │   └── test/                                    [UNIT TESTS]
+│   │       └── java/com/acadbei/beyauto/
+│   │
+│   ├── build.gradle.kts                             [App Build Config]
+│   └── proguard-rules.pro                           [ProGuard Rules]
+│
+├── build.gradle.kts                                 [Root Build Config]
+├── settings.gradle.kts                              [Gradle Settings]
+├── .gitignore                                       [Git Ignore]
+│
+├── README.md                                        [Main Documentation]
+├── ARCHITECTURE.md                                  [Architecture Details]
+├── BUILDING.md                                      [Build Instructions]
+└── USER_GUIDE_UZ.md                                 [User Manual - Uzbek]
+
+
+KEY FILES DESCRIPTION:
+
+1. BeyautoApp.kt
+   - Application class with Hilt initialization
+   - Global app-level setup
+
+2. MainActivity.kt
+   - Main activity with all UI controls
+   - Permission handling
+   - MVVM pattern implementation
+
+3. MainViewModel.kt
+   - Business logic and state management
+   - Communicates with managers
+   - Provides UI with data via StateFlow
+
+4. BluetoothManager.kt
+   - Manages Bluetooth connectivity
+   - Device pairing and connection
+   - Event handling
+
+5. MediaManager.kt
+   - Audio playback control
+   - Playlist management
+   - Volume control
+
+6. TextToSpeechManager.kt
+   - Uzbek language TTS
+   - Caller name pronunciation
+   - System messages voice
+
+7. PreferencesManager.kt
+   - SharedPreferences wrapper
+   - Device preferences storage
+   - User settings persistence
+
+FLOWS:
+
+Bluetooth Flow:
+  User Opens App
+      │
+      ├─► RequestPermissions
+      │
+      ├─► Initialize Bluetooth
+      │
+      ├─► Auto Connect
+      │
+      └─► Listen for Events
+
+Media Flow:
+  User Clicks Play
+      │
+      ├─► ViewModel receives action
+      │
+      ├─► MediaManager plays track
+      │
+      ├─► Update UI state
+      │
+      └─► Audio plays via Bluetooth
+
+Call Flow:
+  Incoming Call
+      │
+      ├─► CallReceiver receives event
+      │
+      ├─► Get contact info
+      │
+      ├─► TextToSpeech announces
+      │
+      ├─► Show UI dialog
+      │
+      └─► Accept/Reject
+
+
+DEPENDENCIES:
+
+Core Android:
+  - androidx.core:core-ktx
+  - androidx.appcompat:appcompat
+  - com.google.android.material:material
+
+Lifecycle & MVVM:
+  - androidx.lifecycle:lifecycle-runtime-ktx
+  - androidx.lifecycle:lifecycle-viewmodel-ktx
+
+Coroutines:
+  - org.jetbrains.kotlinx:kotlinx-coroutines-android
+
+DI Framework:
+  - com.google.dagger:hilt-android
+
+Media:
+  - androidx.media3:media3-exoplayer
+
+Bluetooth:
+  - androidx.bluetooth:bluetooth
+
+PERMISSIONS REQUIRED:
+
+Bluetooth:
+  - BLUETOOTH, BLUETOOTH_ADMIN
+  - BLUETOOTH_CONNECT, BLUETOOTH_SCAN
+
+Location:
+  - ACCESS_FINE_LOCATION (for Bluetooth scan)
+
+Phone:
+  - READ_PHONE_STATE, CALL_PHONE
+  - ANSWER_PHONE_CALLS
+
+Contacts:
+  - READ_CONTACTS
+
+Audio:
+  - RECORD_AUDIO, MODIFY_AUDIO_SETTINGS
+
+Storage:
+  - READ_EXTERNAL_STORAGE
+
+System:
+  - WAKE_LOCK, VIBRATE, INTERNET
+
+Notifications:
+  - POST_NOTIFICATIONS
+
+
+DEVELOPMENT GUIDELINES:
+
+1. MVVM Pattern:
+   - Keep UI logic in ViewModel
+   - Never touch UI from models
+   - Use StateFlow for reactive updates
+
+2. Coroutines:
+   - Use lifecycleScope in UI
+   - Use viewModelScope in ViewModel
+   - Always specify dispatcher
+
+3. Hilt Dependency Injection:
+   - Use @Inject for dependencies
+   - @Module and @Provides for providers
+   - @Singleton for shared instances
+
+4. Code Style:
+   - Follow Kotlin conventions
+   - Use meaningful variable names
+   - Add doc comments for public functions
+
+5. Testing:
+   - Unit test ViewModels
+   - Mock dependencies
+   - Test edge cases
+
+
+BUILD PROCESS:
+
+1. Compile: ./gradlew build
+2. Release: ./gradlew assembleRelease
+3. Clean: ./gradlew clean
+4. Run: ./gradlew installDebug
+
+APK OUTPUT:
+  - Debug: app/build/outputs/apk/debug/app-debug.apk
+  - Release: app/build/outputs/apk/release/app-release.apk
+
+VERSION:
+  - 1.0.0
+  - Min SDK: 24 (Android 7.0)
+  - Target SDK: 34 (Android 14)
+
+AUTHOR: @Acadbei
+LICENSE: All rights reserved
+"""

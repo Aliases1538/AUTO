@@ -1,0 +1,75 @@
+APK_README.txt
+===============
+
+Beyauto v1.0.0
+Author: @Acadbei
+
+ABOUT THIS APK:
+- Complete Android application for safe driving
+- Bluetooth auto-connect, Media player, Call handling
+- 100% Uzbek language interface
+- MVVM + Clean Architecture
+- Min SDK: 24 (Android 7.0)
+- Target SDK: 34 (Android 14)
+
+BUILD INFORMATION:
+- Built with: Gradle 8.1.0
+- Language: Kotlin
+- Min Size: ~10-15 MB (uncompressed ~50 MB)
+
+TO BUILD THIS APK:
+
+Option 1 - FASTEST (Browser, 5 minutes):
+1. Open: https://gitpod.io/#https://github.com/Acadbei/beyauto
+2. Terminal: ./gradlew assembleDebug
+3. Download from: app/build/outputs/apk/debug/app-debug.apk
+
+Option 2 - GitHub Actions (Automatic):
+1. Create GitHub account
+2. Upload project to GitHub
+3. Actions will auto-build APK
+4. Download from Artifacts
+
+Option 3 - Local Build (requires Java 17 + Android SDK):
+1. Install Android Studio
+2. Open project
+3. Build > Build Bundle(s)/APK(s) > Build APK(s)
+4. File appears in: app/build/outputs/apk/debug/app-debug.apk
+
+INSTALLATION:
+- Connect Android device via USB
+- Enable USB debugging
+- Run: adb install app-debug.apk
+
+FEATURES:
+✓ Bluetooth connectivity
+✓ Media player (Play/Pause/Next/Previous)
+✓ Call management with Uzbek TTS
+✓ Dark theme optimized for driving
+✓ Large touchable buttons
+✓ Complete runtime permissions
+✓ Modern Material Design
+
+PERMISSIONS REQUIRED:
+- Bluetooth
+- Location (for BLE scan)
+- Phone/Call
+- Contacts
+- Microphone
+- Storage
+- Notifications
+
+For detailed information, see:
+- README.md - Full documentation
+- GITHUB_APK_BUILD_UZ.md - GitHub build guide
+- APK_1CLICK_UZ.md - 1-click build guide
+- BUILDING.md - Build instructions
+
+Website: https://beyauto.app (placeholder)
+Support: support@beyauto.com
+License: Copyright © 2025 Beyauto. All rights reserved.
+
+==================================================
+Last Updated: April 25, 2026
+Version: 1.0.0 (Production Ready)
+==================================================

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name & Branding -->
+    <string name="app_name">Beyauto</string>
+    <string name="author">@Acadbei</string>
+    <string name="version">1.0.0</string>
+
+    <!-- Main Screen -->
+    <string name="media_player">Musiqa Pleyer</string>
+    <string name="calls">Qo\'ng\'iroqlar</string>
+    <string name="navigation">Yo\'nalish</string>
+    <string name="settings">Sozlamalar</string>
+
+    <!-- Media Player -->
+    <string name="play">Qo\'yish</string>
+    <string name="pause">To\'xtatish</string>
+    <string name="next">Keyingi</string>
+    <string name="previous">Oldingi</string>
+    <string name="volume">Ovoz</string>
+    <string name="no_track">Qo\'shiq yo\'q</string>
+    <string name="now_playing">Hozir qo\'yilmoqda:</string>
+    <string name="artist">Ijrochi</string>
+    <string name="album">Albom</string>
+    <string name="duration">Vaqti</string>
+
+    <!-- Bluetooth -->
+    <string name="connecting_bluetooth">Bluetooth ulanmoqda...</string>
+    <string name="connected">Ulangan</string>
+    <string name="disconnected">Uzilgan</string>
+    <string name="select_device">Qurilmani tanlang</string>
+    <string name="no_devices">Qurilma topilmadi</string>
+    <string name="bluetooth_disabled">Bluetooth o\'chiq</string>
+    <string name="enable_bluetooth">Bluetooth yoqish</string>
+
+    <!-- Calls -->
+    <string name="incoming_call">Kiruvchi qo\'ng\'iroq</string>
+    <string name="accept">Qabul qilish</string>
+    <string name="reject">Rad etish</string>
+    <string name="call_ended">Qo\'ng\'iroq tugadi</string>
+    <string name="call_duration">Davomiyligi</string>
+    <string name="unknown_number">Noma\'lum raqam</string>
+
+    <!-- Permissions -->
+    <string name="bluetooth_permission">Bluetooth ruxsati</string>
+    <string name="phone_permission">Telefon ruxsati</string>
+    <string name="location_permission">Joylashuv ruxsati</string>
+    <string name="microphone_permission">Mikrofon ruxsati</string>
+    <string name="contacts_permission">Kontaktlar ruxsati</string>
+    <string name="storage_permission">Saqlash ruxsati</string>
+    <string name="notification_permission">Bildirishnoma ruxsati</string>
+    <string name="permissions_required">Ruxsatlar talab qilinadi</string>
+    <string name="grant_permissions">Ruxsatlarni berish</string>
+
+    <!-- Settings -->
+    <string name="dark_mode">Qorong\'i rejim</string>
+    <string name="volume_control">Ovoz boshqaruvi</string>
+    <string name="auto_connect">Avtomatik ulanish</string>
+    <string name="language">Til</string>
+    <string name="about">Ilovasi haqida</string>
+
+    <!-- Messages -->
+    <string name="welcome">Beyautoga xush kelibsiz!</string>
+    <string name="driving_mode">Haydash rejimi</string>
+    <string name="safe_driving">Xavfsiz haydashni istaysiz</string>
+    <string name="select_music_source">Musiqa manbasini tanlang</string>
+    <string name="yandex_music">Yandex Musiqa</string>
+    <string name="local_files">Mahalliy fayllar</string>
+
+    <!-- Errors -->
+    <string name="error_bluetooth">Bluetooth xatosi</string>
+    <string name="error_media">Media xatosi</string>
+    <string name="error_permission">Ruxsat berilmadi</string>
+    <string name="error_unknown">Noma\'lum xato</string>
+
+    <!-- Voice Commands -->
+    <string name="listening">Tinglanyapman...</string>
+    <string name="say_command">Buyruq ayting</string>
+    <string name="command_play">Musiqa qo\'y</string>
+    <string name="command_next">Keyingi</string>
+    <string name="command_previous">Oldingi</string>
+    <string name="command_call">Qo\'ng\'iroq qil</string>
+</resources>

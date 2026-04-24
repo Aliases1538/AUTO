@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary">#1a1a1a</color>
+    <color name="primary_variant">#2d2d2d</color>
+    <color name="secondary">#00bcd4</color>
+    <color name="secondary_variant">#0097a7</color>
+
+    <!-- Background Colors -->
+    <color name="background">#121212</color>
+    <color name="surface">#1e1e1e</color>
+    <color name="surface_variant">#2d2d2d</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#ffffff</color>
+    <color name="text_secondary">#b3b3b3</color>
+    <color name="text_tertiary">#808080</color>
+
+    <!-- Accent Colors -->
+    <color name="accent">#ff6b6b</color>
+    <color name="success">#4caf50</color>
+    <color name="warning">#ff9800</color>
+    <color name="error">#f44336</color>
+    <color name="info">#2196f3</color>
+
+    <!-- Button Colors -->
+    <color name="button_primary">#00bcd4</color>
+    <color name="button_secondary">#2d2d2d</color>
+    <color name="button_disabled">#505050</color>
+
+    <!-- Status Colors -->
+    <color name="connected">#4caf50</color>
+    <color name="disconnected">#f44336</color>
+    <color name="connecting">#ff9800</color>
+</resources>

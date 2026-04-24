@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<domain-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain>api.yandex.music</domain>
+        <domain>music.yandex.ru</domain>
+    </domain-config>
+</domain-config>
